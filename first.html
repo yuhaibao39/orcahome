@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An introduction to orcas, the intelligent and social apex predators of the ocean."
+    />
+    <title>Meet the Orca</title>
+    <style>
+      :root {
+        --ink: #102a43;
+        --muted: #52697d;
+        --ocean: #0b3858;
+        --deep: #061b2c;
+        --foam: #f4fbff;
+        --coral: #ff8c69;
+        --line: rgba(16, 42, 67, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--foam);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      .hero {
+        min-height: 700px;
+        padding: 28px 7vw 72px;
+        color: white;
+        background:
+          linear-gradient(115deg, rgba(4, 27, 44, 0.96), rgba(7, 59, 91, 0.68)),
+          radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.18), transparent 28%),
+          #0b3858;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 55vw;
+        height: 55vw;
+        right: -20vw;
+        bottom: -38vw;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.05),
+          0 0 0 64px rgba(255, 255, 255, 0.04);
+      }
+
+      nav,
+      .hero-content,
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo {
+        letter-spacing: 0.16em;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      nav a {
+        color: #d8edf7;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+        align-items: center;
+        gap: 8vw;
+        min-height: 570px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        color: var(--coral);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 680px;
+        margin: 12px 0 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.7rem, 8vw, 7.4rem);
+        font-weight: 400;
+        letter-spacing: -0.07em;
+        line-height: 0.92;
+      }
+
+      .intro {
+        max-width: 520px;
+        color: #d8edf7;
+        font-size: 1.12rem;
+      }
+
+      .whale-mark {
+        display: grid;
+        place-items: center;
+        width: min(340px, 70vw);
+        aspect-ratio: 1;
+        margin: auto;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        color: white;
+        font-size: clamp(7rem, 18vw, 12rem);
+        line-height: 1;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.08),
+          0 20px 80px rgba(0, 0, 0, 0.2);
+      }
+
+      main {
+        padding: 92px 7vw;
+      }
+
+      .section-heading {
+        max-width: 650px;
+        margin-bottom: 42px;
+      }
+
+      h2 {
+        margin: 8px 0 12px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 400;
+        letter-spacing: -0.05em;
+        line-height: 1;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .fact {
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .fact strong {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--ocean);
+        font-size: 2.5rem;
+        font-weight: 500;
+        letter-spacing: -0.06em;
+      }
+
+      .fact h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+      }
+
+      .fact p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .quote {
+        margin-top: 90px;
+        padding: 54px 8%;
+        border-radius: 22px;
+        color: white;
+        background: var(--deep);
+        text-align: center;
+      }
+
+      blockquote {
+        max-width: 760px;
+        margin: 0 auto 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+        line-height: 1.2;
+      }
+
+      .quote p {
+        margin: 0;
+        color: #a9c9d8;
+      }
+
+      footer {
+        padding: 26px 7vw;
+        color: #7890a0;
+        border-top: 1px solid var(--line);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 48px;
+          padding-top: 80px;
+          padding-bottom: 50px;
+        }
+
+        .whale-mark {
+          width: 210px;
+          font-size: 7rem;
+        }
+
+        .facts {
+          grid-template-columns: 1fr;
+        }
+
+        main {
+          padding-top: 64px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <nav aria-label="Main navigation">
+        <span class="logo">Ocean Stories</span>
+        <a href="#learn">Discover more ↓</a>
+      </nav>
+
+      <div class="hero-content">
+        <div>
+          <span class="eyebrow">Orcinus orca</span>
+          <h1>Meet the orca.</h1>
+          <p class="intro">
+            Powerful, playful, and deeply connected, orcas are the ocean's most
+            remarkable storytellers. Every pod carries its own traditions, calls,
+            and way of life.
+          </p>
+        </div>
+        <div class="whale-mark" aria-label="Orca illustration" role="img">◒</div>
+      </div>
+    </header>
+
+    <main id="learn">
+      <div class="section-heading">
+        <span class="eyebrow">A life in the blue</span>
+        <h2>More than a predator.</h2>
+        <p>
+          Orcas are toothed whales and apex predators, but their world is built
+          on family. They cooperate to find food, protect one another, and pass
+          knowledge from one generation to the next.
+        </p>
+      </div>
+
+      <section class="facts" aria-label="Orca facts">
+        <article class="fact">
+          <strong>01</strong>
+          <h3>Family first</h3>
+          <p>
+            Pods are close-knit families, often led by an experienced
+            grandmother who helps guide the group.
+          </p>
+        </article>
+        <article class="fact">
+          <strong>02</strong>
+          <h3>Unique voices</h3>
+          <p>
+            Each pod has its own dialect of clicks and whistles, like a shared
+            language shaped over generations.
+          </p>
+        </article>
+        <article class="fact">
+          <strong>03</strong>
+          <h3>Everywhere at home</h3>
+          <p>
+            Orcas live in every ocean, adapting their hunting traditions to
+            the fish, seals, and other prey around them.
+          </p>
+        </article>
+      </section>
+
+      <section class="quote">
+        <blockquote>
+          “The ocean is not silent. Listen closely, and you may hear a family
+          speaking across the waves.”
+        </blockquote>
+        <p>Start with curiosity. Protect what you discover.</p>
+      </section>
+    </main>
+
+    <footer>Made for the wild places that connect us all.</footer>
+  </body>
+</html>
